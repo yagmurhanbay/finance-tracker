@@ -1,4 +1,4 @@
-let islemler = [];
+let islemler = JSON.parse(localStorage.getItem("islemler")) || [];
 const form = document.querySelector("#form");
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -15,6 +15,7 @@ form.addEventListener("submit", (e) => {
 });
 
 function ekranaBas() {
+  localStorage.setItem("islemler", JSON.stringify(islemler));
   const liste = document.querySelector("#liste");
   liste.innerHTML = "";
 
@@ -62,3 +63,4 @@ document.querySelector("#liste").addEventListener("click", (e) => {
   islemler = islemler.filter((i) => i.id !== id);
   ekranaBas();
 });
+ekranaBas();
