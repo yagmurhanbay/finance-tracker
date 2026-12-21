@@ -29,11 +29,36 @@ function ekranaBas() {
     tutar.textContent = `${isaret}${islem.tutar} ₺`;
     tutar.classList.add(islem.tur);
 
-    li.append(isim, tutar);
+    const sil = document.createElement("button");
+    sil.textContent = "✕";
+    sil.classList.add("sil");
+
+    li.append(isim, tutar, sil);
+
     li.dataset.id = islem.id;
     liste.append(li);
   });
 
   document.querySelector("#bos-mesaj").style.display =
     islemler.length === 0 ? "block" : "none";
+      const gelir = islemler
+    .filter((i) => i.tur === "gelir")
+    .reduce((toplam, i) => toplam + i.tutar, 0);
+
+  const gider = islemler
+    .filter((i) => i.tur === "gider")
+    .reduce((toplam, i) => toplam + i.tutar, 0);
+
+  const bakiye = gelir - gider;
+
+  document.querySelector("#gelir").textContent = gelir;
+  document.querySelector("#gider").textContent = gider;
+  document.querySelector("#bakiye").textContent = bakiye;
 }
+document.querySelector("#liste").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("sil")) return;
+
+  const id = Number(e.target.closest("li").dataset.id);
+  islemler = islemler.filter((i) => i.id !== id);
+  ekranaBas();
+});

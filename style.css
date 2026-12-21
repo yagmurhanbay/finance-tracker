@@ -90,3 +90,13 @@ button:hover { background: #4338ca; }
   font-size: 14px;
 }
 .footer a { color: #4f46e5; text-decoration: none; }
+
+.sil {
+  background: none;
+  color: #9ca3af;
+  padding: 0 0 0 12px;
+  font-size: 14px;
+}
+.sil:hover { background: none; color: #dc2626; }
+
+#liste li span:first-child { flex: 1; }
