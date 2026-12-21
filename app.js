@@ -1,4 +1,5 @@
 let islemler = JSON.parse(localStorage.getItem("islemler")) || [];
+let usdKuru = null;
 const form = document.querySelector("#form");
 form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -51,6 +52,9 @@ function ekranaBas() {
     .reduce((toplam, i) => toplam + i.tutar, 0);
 
   const bakiye = gelir - gider;
+  if (usdKuru) {
+    document.querySelector("#usd").textContent = (bakiye * usdKuru).toFixed(2) + " $";
+  }
 
   document.querySelector("#gelir").textContent = gelir;
   document.querySelector("#gider").textContent = gider;
@@ -63,4 +67,16 @@ document.querySelector("#liste").addEventListener("click", (e) => {
   islemler = islemler.filter((i) => i.id !== id);
   ekranaBas();
 });
+async function kurGetir() {
+  try {
+    const res = await fetch("https://api.frankfurter.dev/v1/latest?from=TRY&to=USD");
+    const data = await res.json();
+    usdKuru = data.rates.USD;
+    ekranaBas();
+  } catch (hata) {
+    document.querySelector("#usd").textContent = "Kur alınamadı";
+  }
+}
+
+kurGetir();
 ekranaBas();
