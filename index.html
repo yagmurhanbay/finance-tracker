@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <header class="header">
+     <h1>💰 Finance Tracker</h1>
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <p>Gelir ve giderlerini tek yerden takip et</p>
+    </header>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main class="container">
+     <section id="ozet" class="ozet">
+      <div class="kart">
+        <span class="etiket">Gelir</span>
+        <span class="tutar gelir"><span id="gelir">0</span> ₺</span>
+      </div>
+      <div class="kart">
+        <span class="etiket">Gider</span>
+        <span class="tutar gider"><span id="gider">0</span> ₺</span>
+      </div>
+      <div class="kart">
+        <span class="etiket">Bakiye</span>
+        <span class="tutar"><span id="bakiye">0</span> ₺</span>
+      </div>
+      <div class="kart">
+        <span class="etiket">USD Karşılığı</span>
+        <span class="tutar" id="usd">-</span>
+      </div>
+     </section>
+     <section class="panel">
+        <h2> Yeni İşlem</h2>
+     </section>
+    <form id="form">
+        <input id="aciklama" placeholder="Açıklama" required>
+        <input id="tutar" type="number" min="0" step="0.01" placeholder="Tutar" required>
+        <select id="tur">
+            <option value="gelir">Gelir</option>
+            <option value="gider">Gider</option>
+        </select>
+        <button>Ekle</button>
+    </form>
+
+    <section class="panel">
+      <h2>İşlem Geçmişi</h2>
+      <ul id="liste"></ul>
+      <p id="bos-mesaj" class="bos">Henüz işlem yok. İlk işlemini ekle!</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Finance Tracker · <a href="https://github.com/yagmurhanbay/finance-tracker" target="_blank">GitHub</a></p>
+  </footer>
+    <script src="app.js"></script>
+</body>
+</html>
