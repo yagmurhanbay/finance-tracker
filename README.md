@@ -1,6 +1,7 @@
 # Finance Tracker
-
+🔗 **Canlı demo:** https://yagmurhanbay.github.io/finance-tracker/
 Gelir ve giderleri takip eden basit bir web uygulaması.
+
 
 ## Özellikler
 - Gelir/gider ekleme ve silme
